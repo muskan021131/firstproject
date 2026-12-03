@@ -15,16 +15,15 @@
     <script>
         const data = new URLSearchParams(window.location.search);
 
-        document.getElementById("name").innerHTML =
-            "Name: " + data.get("t1");
+        document.getElementById("name").textContent =
+            "Name: " + (data.get("t1") ?? "");
 
-        document.getElementById("roll").innerHTML =
-            "Roll No: " + data.get("t2");
+        document.getElementById("roll").textContent =
+            "Roll No: " + (data.get("t2") ?? "");
 
-        document.getElementById("course").innerHTML =
-            "Course: " + data.get("t3");
+        document.getElementById("course").textContent =
+            "Course: " + (data.get("t3") ?? "");
     </script>
-
 </body>
 
 </html>

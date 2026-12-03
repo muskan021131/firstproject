@@ -33,28 +33,64 @@
             Student Registration Form
         </h2>
 
-        <form action="submit.html" method="get">
-
+        <!-- Add id="studentForm" to your existing <form> tag -->
+        <form id="studentForm" action="submit.html" method="get">
             <p>
                 <b>Name:</b>
                 <input type="text" name="t1" placeholder="Enter your name" required>
             </p>
-
             <p>
                 <b>Roll No:</b>
                 <input type="number" name="t2" placeholder="Enter roll number" required>
             </p>
-
             <p>
                 <b>Course:</b>
                 <input type="text" name="t3" placeholder="Enter your course" required>
             </p>
-
             <br>
-
-            <input type="submit" value="Show Details">
-
+            <input type="submit" id="submitBtn" value="Show Details">
+            <p id="statusMsg" style="color: red;"></p>
         </form>
+
+        <!-- Supabase CDN + Connection Script (place just before </body>) -->
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script>
+            const SUPABASE_URL = "https://syokchgkeclvoebkxngi.supabase.co";
+            const SUPABASE_ANON_KEY = "sb_publishable_0iXl5jhvhxO5PBwXoa2WfA_sJZqdkdo";
+
+            const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+            const form = document.getElementById("studentForm");
+            const submitBtn = document.getElementById("submitBtn");
+            const statusMsg = document.getElementById("statusMsg");
+
+            form.addEventListener("submit", async function (e) {
+                e.preventDefault(); // Stop immediate page redirect
+
+                const name = form.t1.value.trim();
+                const rollNo = Number(form.t2.value);
+                const course = form.t3.value.trim();
+
+                submitBtn.disabled = true;
+                submitBtn.value = "Saving...";
+                statusMsg.textContent = "";
+
+                const { error } = await db
+                    .from("students")
+                    .insert([{ name: name, roll_no: rollNo, course: course }]);
+
+                if (error) {
+                    statusMsg.textContent = "Error saving data: " + error.message;
+                    submitBtn.disabled = false;
+                    submitBtn.value = "Show Details";
+                    return;
+                }
+
+                // Redirect to submit.html with the form values in the URL
+                const params = new URLSearchParams({ t1: name, t2: rollNo, t3: course });
+                window.location.href = "submit.html?" + params.toString();
+            });
+        </script>
 
         <hr width="80%">
 
