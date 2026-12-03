@@ -1,0 +1,30 @@
+<html>
+
+<head>
+    <title>Student Details</title>
+</head>
+
+<body bgcolor="lightblue">
+
+    <h2>Student Registration Details</h2>
+
+    <p id="name"></p>
+    <p id="roll"></p>
+    <p id="course"></p>
+
+    <script>
+        const data = new URLSearchParams(window.location.search);
+
+        document.getElementById("name").innerHTML =
+            "Name: " + data.get("t1");
+
+        document.getElementById("roll").innerHTML =
+            "Roll No: " + data.get("t2");
+
+        document.getElementById("course").innerHTML =
+            "Course: " + data.get("t3");
+    </script>
+
+</body>
+
+</html>
